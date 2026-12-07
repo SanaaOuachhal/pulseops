@@ -1,0 +1,8 @@
+.git
+**/target
+chaos-panel/node_modules
+chaos-panel/dist
+docs
+*.md
+.tools
+.m2

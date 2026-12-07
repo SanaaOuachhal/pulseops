@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "@fontsource/fraunces/600-italic.css";
+@import "@fontsource/outfit/400.css";
+@import "@fontsource/outfit/500.css";
+@import "@fontsource/outfit/600.css";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Outfit", "Avenir Next", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-ink: #121612;
+  --color-panel: #1b2420;
+  --color-panel-2: #232d28;
+  --color-line: #33423a;
+  --color-cream: #f4f0e6;
+  --color-mist: #b7c4bb;
+  --color-saffron: #e8a317;
+  --color-mint: #3cbea3;
+  --color-clay: #e36a4f;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--color-cream);
+  background:
+    radial-gradient(1100px 480px at 8% -10%, rgba(232, 163, 23, 0.18), transparent 55%),
+    radial-gradient(800px 420px at 100% 0%, rgba(60, 190, 163, 0.12), transparent 46%),
+    var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+.lattice {
+  background-image:
+    linear-gradient(rgba(244, 240, 230, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 240, 230, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.pulse-line {
+  stroke-dasharray: 8 10;
+  animation: dash 2.8s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -180;
+  }
+}
+
+input[type="range"] {
+  accent-color: var(--color-saffron);
+  width: 100%;
+}

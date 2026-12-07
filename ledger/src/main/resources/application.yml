@@ -1,0 +1,32 @@
+server:
+  port: 8083
+  shutdown: graceful
+
+spring:
+  application:
+    name: ledger
+  lifecycle:
+    timeout-per-shutdown-phase: 10s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+info:
+  app:
+    name: ledger
+    description: PulseOps in-memory journal
+
+pulseops:
+  chaos:
+    service-name: ledger
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] service=ledger trace_id=%X{trace_id:-} span_id=%X{span_id:-} %logger{36} - %msg%n"

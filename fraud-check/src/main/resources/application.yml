@@ -1,0 +1,32 @@
+server:
+  port: 8082
+  shutdown: graceful
+
+spring:
+  application:
+    name: fraud-check
+  lifecycle:
+    timeout-per-shutdown-phase: 10s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+info:
+  app:
+    name: fraud-check
+    description: PulseOps fraud decision service
+
+pulseops:
+  chaos:
+    service-name: fraud-check
+
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd'T'HH:mm:ss.SSSXXX} %-5level [%thread] service=fraud-check trace_id=%X{trace_id:-} span_id=%X{span_id:-} %logger{36} - %msg%n"
